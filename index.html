@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#f9dfe4" />
+  <title>Abdul Rahman &amp; Nour Al-Huda — دعوة خطوبة و</title>
+
+  <!-- خطوط عربية وإنكليزية متناسقة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. لوحة التحكم المركزية بالألوان والهوية البصرية (عدّل كل القيم من هنا)
+       ========================================================================== */
+    :root {
+      /* --- لوحة الألوان --- */
+      --color-intro-bg: #f6ebe4;               /* خلفية شاشة الفيديو والتحميل */
+      --color-page-outer: #f5dfe5;             /* خلفية الشاشة الخارجية على اللابتوب */
+      --color-blush-light: #fdf3f5;            /* وردي كريمي فاتح جداً */
+      --color-blush-mid: #f8dfe6;              /* وردي ناعم للأقسام */
+      --color-glass-card: rgba(255, 248, 250, 0.84);
+      --color-berry-dark: #6b1d34;             /* العنابي الملكي للعناوين والأزرار */
+      --color-berry-mid: #9e3554;              /* الوردي العنابي للأيقونات */
+      --color-gold-primary: #c59849;           /* الذهبي الأساسي للإطارات والأحرف */
+      --color-gold-light: #e8cf97;             /* الذهبي الفاتح للحدود */
+      --color-text-dark: #4a2330;              /* لون النص الأساسي */
+      --color-text-muted: #7b4e5c;             /* لون النص الثانوي */
+
+      /* --- الخطوط --- */
+      --font-ar-title: 'Aref Ruqaa', serif;
+      --font-ar-quran: 'Amiri', serif;
+      --font-ar-ui: 'Tajawal', sans-serif;
+      --font-en-script: 'Great Vibes', cursive;
+      --font-en-serif: 'Playfair Display', serif;
+      --font-monogram: 'Cinzel', serif;
+
+      /* --- الأبعاد والسرعات --- */
+      --max-desktop-width: 1020px;
+      --anim-fade-out: 0.9s;
+      --anim-reveal: 0.85s;
+    }
+
+    /* ==========================================================================
+       2. إعدادات أساسية وتوافق كامل مع الآيفون (iOS Safari) واللابتوب
+       ========================================================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      background-color: var(--color-intro-bg);
+    }
+
+    body {
+      font-family: var(--font-ar-ui);
+      color: var(--color-text-dark);
+      background: radial-gradient(circle at top, #fceef1 0%, var(--color-page-outer) 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    html[lang="en"] body {
+      font-family: var(--font-en-serif);
+    }
+
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+      touch-action: none;
+    }
+
+    /* إخفاء كامل محتوى الموقع حتى يكتمل تحميل الفيديو 100% */
+    body.preloading .video-intro-overlay,
+    body.preloading .top-floating-bar,
+    body.preloading .invitation-wrapper {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    /* ==========================================================================
+       2.5 شاشة التحميل (سبينر على شكل الختم الشمعي)
+       ========================================================================== */
+    .seal-preloader {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 3000;
+      background: radial-gradient(circle at center, #fbf3ee 0%, var(--color-intro-bg) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 24px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .seal-preloader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .seal-spinner-wrap {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* حلقة السبينر الذهبية الدوارة حول الختم */
+    .seal-spinner-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(197, 152, 73, 0.22);
+      border-top-color: var(--color-gold-primary);
+      border-right-color: var(--color-berry-mid);
+      animation: sealSpin 1.25s linear infinite;
+    }
+
+    /* حلقة داخلية دوارة بالاتجاه المعاكس */
+    .seal-spinner-ring-inner {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(197, 152, 73, 0.55);
+      animation: sealSpinReverse 6s linear infinite;
+    }
+
+    /* جسم الختم الشمعي */
+    .wax-seal-emblem {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: sealBreath 2.1s ease-in-out infinite;
+      filter: drop-shadow(0 8px 18px rgba(107, 29, 52, 0.34));
+    }
+
+    .wax-seal-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .wax-seal-monogram {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-monogram);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #f7e3b5;
+      direction: ltr;
+      text-shadow: 0 1px 3px rgba(55, 10, 24, 0.7);
+    }
+
+    .preloader-text-group {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preloader-label {
+      font-family: var(--font-ar-ui);
+      font-size: clamp(1.05rem, 3.2vw, 1.22rem);
+      font-weight: 700;
+      color: var(--color-berry-dark);
+    }
+
+    html[lang="en"] .preloader-label {
+      font-family: var(--font-en-serif);
+    }
+
+    .preloader-percent {
+      font-family: var(--font-en-serif);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--color-gold-primary);
+      letter-spacing: 1px;
+      direction: ltr;
+    }
+
+    @keyframes sealSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes sealSpinReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes sealBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    /* ==========================================================================
+       3. الصفحة الأولى: شاشة فيديو فتح الظرف + النصوص فوق الفيديو
+       ========================================================================== */
+    .video-intro-overlay {
+      position: fixed;
+      
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 2000;
+      background-color: var(--color-intro-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: opacity var(--anim-fade-out) ease, visibility var(--anim-fade-out) ease, background-color 0.6s ease;
+    }
+
+    .video-intro-overlay.fading-to-white {
+      background-color: #ffffff;
+    }
+
+    .video-intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .intro-video::-webkit-media-controls,
+    .intro-video::-webkit-media-controls-enclosure,
+    .intro-video::-webkit-media-controls-panel,
+    .intro-video::-webkit-media-controls-play-button,
+    .intro-video::-webkit-media-controls-start-playback-button {
+      display: none !important;
+      opacity: 0 !important;
+      -webkit-appearance: none !important;
+    }
+
+    @media (min-width: 768px) {
+      .intro-video {
+        object-fit: contain;
+        max-height: 100dvh;
+      }
+    }
+
+    /* النصوص المكتوبة فوق الفيديو في الجزء العلوي (تترك الختم في المنتصف ظاهراً بالكامل) */
+    .intro-top-text {
+      position: absolute;
+      top: calc(22px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92%, 600px);
+      padding: 18px 24px;
+      margin-top: 100px;
+      border-radius: 22px;
+      background: rgba(255, 248, 250, 0.84);
+      border: 1px solid rgba(197, 152, 73, 0.65);
+      box-shadow: 0 10px 28px rgba(107, 29, 52, 0.14);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .intro-poetic-line {
+      font-family: var(--font-ar-quran);
+      font-size: clamp(1.22rem, 4vw, 1.62rem);
+      font-weight: 700;
+      line-height: 1.75;
+      color: var(--color-berry-dark);
+      margin-bottom: 6px;
+    }
+
+    .intro-invite-line {
+      font-family: var(--font-ar-ui);
+      font-size: clamp(1.08rem, 3.2vw, 1.28rem);
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
+    html[lang="en"] .intro-poetic-line,
+    html[lang="en"] .intro-invite-line {
+      font-family: var(--font-en-serif);
+    }
+
+    .video-intro-overlay.ready .intro-top-text {
+      opacity: 1;
+    }
+
+    .video-intro-overlay.playing .intro-top-text {
+      opacity: 0 !important;
+      transform: translate(-50%, -14px);
+    }
+
+    .tap-anywhere-hint {
+      
+  
+   
+     
+      padding: 11px 28px;
+      margin-top: 50px;
+      border-radius: 50px;
+      background: rgba(255, 248, 250, 0.92);
+      border: 1px solid var(--color-gold-primary);
+      color: var(--color-berry-dark);
+      font-family: var(--font-ar-ui);
+      font-size: clamp(1rem, 2.9vw, 1.12rem);
+      font-weight: 700;
+
+      z-index: 10;
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      box-shadow: 0 6px 20px rgba(107, 29, 52, 0.14);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+     
+    }
+
+    .video-intro-overlay.ready .tap-anywhere-hint { opacity: 1; }
+    .video-intro-overlay.playing .tap-anywhere-hint { opacity: 0 !important; animation: none; }
+
+    @keyframes hintPulse {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.78; }
+      50% { transform: translate(-50%, -4px); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       4. الشريط العلوي الثابت (زر إيقاف الصوت + زر التبديل عربي / EN)
+       ========================================================================== */
+    .top-floating-bar {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      left: 0;
+      right: 0;
+      max-width: var(--max-desktop-width);
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: ltr;
+      z-index: 500;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .music-pill {
+      pointer-events: auto;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 15px 6px 8px;
+      border-radius: 50px;
+      background: rgba(107, 29, 52, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      color: #ffffff;
+      font-family: var(--font-en-serif);
+      font-size: 0.9rem;
+      cursor: pointer;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(107, 29, 52, 0.22);
+    }
+
+    .music-pill-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .lang-switcher {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px;
+      border-radius: 50px;
+      background: rgba(255, 248, 250, 0.84);
+      border: 1px solid rgba(197, 152, 73, 0.55);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(107, 29, 52, 0.14);
+    }
+
+    .lang-btn {
+      min-width: 46px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 50px;
+      border: none;
+      background: transparent;
+      color: var(--color-berry-dark);
+      font-family: var(--font-ar-ui);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--color-berry-dark);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(107, 29, 52, 0.3);
+    }
+
+    /* ==========================================================================
+       5. الحاوية الرئيسية المتجاوبة
+       ========================================================================== */
+    .invitation-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: var(--max-desktop-width);
+      margin: 0 auto;
+      background: var(--color-blush-light);
+      box-shadow: 0 0 70px rgba(107, 29, 52, 0.16);
+      overflow: hidden;
+      transition: opacity 0.5s ease;
+    }
+
+    /* ==========================================================================
+       6. الصفحة الثانية: الآية الكريمة واسم العائلتين فوق صورة البحيرة والبجعتين
+       ========================================================================== */
+    .hero-lake-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: calc(74px + env(safe-area-inset-top)) 16px clamp(210px, 32vh, 290px);
+      text-align: center;
+      background: linear-gradient(180deg, #fae7ec 0%, #f5d6df 100%);
+      overflow: hidden;
+    }
+
+    .hero-lake-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-lake-section::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 85px;
+      background: linear-gradient(180deg, transparent 0%, var(--color-blush-light) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .quran-arch-window {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      margin-top: 40px;
+      max-width: 660px;
+      background: rgba(255, 248, 250, 0.8);
+      border: 2px solid var(--color-gold-primary);
+      border-radius: 170px 170px 26px 26px;
+      padding: clamp(32px, 5vw, 50px) clamp(18px, 4vw, 42px) clamp(26px, 4vw, 36px);
+      box-shadow:
+        0 18px 46px rgba(107, 29, 52, 0.16),
+        inset 0 0 0 5px rgba(255, 255, 255, 0.7),
+        inset 0 0 0 6.5px rgba(197, 152, 73, 0.45);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    
+
+    .bismillah-heading {
+      font-family: var(--font-ar-quran);
+      font-size: clamp(1.6rem, 4.8vw, 2.2rem);
+      font-weight: 700;
+      color: var(--color-berry-dark);
+      margin-bottom: 12px;
+    }
+
+    .quran-verse {
+      font-family: var(--font-ar-quran);
+      font-size: clamp(1.28rem, 3.7vw, 1.7rem);
+      line-height: 1.95;
+      color: var(--color-text-dark);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .quran-ref {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      margin-bottom: 14px;
+    }
+
+    .divider-heart {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px auto;
+      color: var(--color-berry-mid);
+      font-size: 1.15rem;
+    }
+
+    .divider-heart::before,
+    .divider-heart::after {
+      content: "";
+      width: 58px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-gold-primary), transparent);
+    }
+
+    .families-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    .family-box {
+      font-family: var(--font-ar-quran);
+      font-size: clamp(1.18rem, 3.3vw, 1.52rem);
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--color-text-dark);
+    }
+
+    html[lang="en"] .family-box {
+      font-family: var(--font-en-serif);
+      font-size: clamp(1.02rem, 2.5vw, 1.25rem);
+    }
+
+    .families-invite-line {
+      font-size: clamp(1.06rem, 3vw, 1.28rem);
+      color: var(--color-text-muted);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--color-berry-dark);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
+      animation: floatCue 2.2s infinite ease-in-out;
+    }
+
+    @keyframes floatCue {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.75; }
+      50% { transform: translate(-50%, 5px); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       7. الصفحة الثالثة: صورة العروسين + «عمر واحد واخترته معك» + الأسماء + التاريخ + الجملة + العداد
+       ========================================================================== */
+    .couple-showcase-section {
+      position: relative;
+      padding: clamp(28px, 5vw, 64px) clamp(14px, 4vw, 40px);
+      background: linear-gradient(180deg, var(--color-blush-light) 0%, #f6dce3 100%);
+    }
+
+    .couple-layout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      align-items: center;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .couple-art-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 28px 28px 0 0;
+      overflow: hidden;
+      border: 2px solid var(--color-gold-primary);
+      border-bottom: none;
+      box-shadow: 0 18px 42px rgba(107, 29, 52, 0.16);
+      background: #f5dce2;
+    }
+
+    .couple-art-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .couple-art-frame::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 70px;
+      background: linear-gradient(180deg, transparent 0%, rgba(255, 248, 250, 0.96) 100%);
+      pointer-events: none;
+    }
+
+    .couple-text-card {
+      position: relative;
+      z-index: 3;
+      background: var(--color-glass-card);
+      border: 2px solid var(--color-gold-primary);
+      border-top: none;
+      border-radius: 0 0 28px 28px;
+      padding: 26px clamp(18px, 4vw, 36px) 36px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(107, 29, 52, 0.14);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .lifetime-quote {
+      display: inline-block;
+      padding: 9px 24px;
+      margin-bottom: 18px;
+      border-radius: 50px;
+      background: rgba(252, 232, 238, 0.88);
+      border: 1px solid rgba(197, 152, 73, 0.65);
+      font-family: var(--font-ar-quran);
+      font-size: clamp(1.32rem, 4vw, 1.72rem);
+      font-weight: 700;
+      color: var(--color-berry-mid);
+    }
+
+    html[lang="en"] .lifetime-quote {
+      font-family: var(--font-en-serif);
+      font-style: italic;
+      font-size: clamp(1.18rem, 3.1vw, 1.48rem);
+    }
+
+    .couple-names-big {
+      font-family: var(--font-ar-title);
+      font-size: clamp(2.95rem, 9.5vw, 4.5rem);
+      line-height: 1.35;
+      color: var(--color-berry-dark);
+      margin-bottom: 18px;
+    }
+
+    html[lang="en"] .couple-names-big {
+      font-family: var(--font-en-script);
+      font-size: clamp(3.25rem, 9.8vw, 4.8rem);
+      line-height: 1.2;
+    }
+
+    .couple-names-big .amp {
+      display: inline-block;
+      margin: 0 8px;
+      color: var(--color-gold-primary);
+      font-size: 0.72em;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 30px;
+      border-radius: 50px;
+      background: #ffffff;
+      border: 1.5px solid var(--color-gold-primary);
+      color: var(--color-berry-dark);
+      font-size: clamp(1.2rem, 3.4vw, 1.45rem);
+      font-weight: 700;
+      direction: ltr;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 16px rgba(107, 29, 52, 0.09);
+    }
+
+    .journey-line {
+      font-size: clamp(1.14rem, 3.2vw, 1.36rem);
+      font-weight: 600;
+      color: var(--color-text-muted);
+      margin-bottom: 26px;
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      direction: ltr;
+    }
+
+    .time-box {
+      min-width: clamp(68px, 18vw, 92px);
+      padding: 11px 7px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(197, 152, 73, 0.45);
+    }
+
+    .time-value {
+      display: block;
+      font-family: var(--font-en-serif);
+      font-size: clamp(1.6rem, 4.6vw, 2.1rem);
+      font-weight: 700;
+      color: var(--color-berry-dark);
+      line-height: 1.1;
+    }
+
+    .time-label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       8. الصفحة الأخيرة: تفاصيل الحفل (الزمان والمكان والوقت) + خريطة غوغل ماب + الشكر
+       ========================================================================== */
+    .details-section {
+      position: relative;
+      padding: clamp(44px, 7vw, 76px) clamp(16px, 4vw, 44px) calc(52px + env(safe-area-inset-bottom));
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f6dce3 0%, #fae9ee 100%);
+    }
+
+    .details-bg-soft {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      opacity: 0.28;
+      filter: blur(2px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .details-glass-card {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--color-glass-card);
+      border: 2px solid var(--color-gold-primary);
+      border-radius: 30px;
+      padding: clamp(32px, 5vw, 52px) clamp(20px, 4vw, 42px);
+      box-shadow: 0 20px 50px rgba(107, 29, 52, 0.16);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .section-heading {
+      font-family: var(--font-ar-title);
+      font-size: clamp(2.4rem, 7.2vw, 3.4rem);
+      color: var(--color-berry-dark);
+      margin-bottom: 28px;
+    }
+
+    html[lang="en"] .section-heading {
+      font-family: var(--font-en-script);
+      font-size: clamp(2.9rem, 8.2vw, 4rem);
+    }
+
+    .details-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: start;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(197, 152, 73, 0.38);
+    }
+
+    .detail-icon {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--color-berry-mid);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .detail-text-main {
+      font-size: clamp(1.14rem, 3vw, 1.25rem);
+      font-weight: 700;
+      color: var(--color-text-dark);
+      line-height: 1.4;
+    }
+
+    .detail-text-sub {
+      font-size: 0.98rem;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    .map-card-link {
+      position: relative;
+      display: block;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid var(--color-gold-primary);
+      box-shadow: 0 12px 28px rgba(107, 29, 52, 0.16);
+      text-decoration: none;
+      transition: transform 0.3s ease;
+    }
+
+    .map-card-link:hover {
+      transform: translateY(-3px);
+    }
+
+    .map-card-link img {
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .map-card-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(107, 29, 52, 0.05) 30%, rgba(107, 29, 52, 0.42) 100%);
+    }
+
+    .map-open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 50px;
+      background: rgba(255, 248, 250, 0.96);
+      border: 1px solid var(--color-gold-primary);
+      color: var(--color-berry-dark);
+      font-size: 0.98rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .thankyou-footer {
+      padding-top: 24px;
+      border-top: 1px solid rgba(197, 152, 73, 0.4);
+    }
+
+    .thankyou-title {
+      font-family: var(--font-ar-title);
+      font-size: clamp(2.3rem, 6.6vw, 3.1rem);
+      color: var(--color-berry-dark);
+      margin-bottom: 6px;
+    }
+
+    html[lang="en"] .thankyou-title {
+      font-family: var(--font-en-script);
+      font-size: clamp(2.85rem, 7.6vw, 3.7rem);
+    }
+
+    .thankyou-sub {
+      font-size: clamp(1.14rem, 3.1vw, 1.35rem);
+      color: var(--color-text-dark);
+      margin-bottom: 14px;
+    }
+
+    .rsvp-note {
+      display: inline-block;
+      padding: 9px 22px;
+      border-radius: 50px;
+      background: rgba(158, 53, 84, 0.1);
+      color: var(--color-berry-dark);
+      font-size: 1.04rem;
+      font-weight: 600;
+    }
+
+    /* أنيميشن الظهور عند التمرير */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+      transition: opacity var(--anim-reveal) ease, transform var(--anim-reveal) cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* التجاوب مع شاشات اللابتوب والتابلت */
+    @media (min-width: 820px) {
+      .invitation-wrapper {
+        margin: 24px auto;
+        border-radius: 28px;
+      }
+
+      .hero-lake-section {
+        min-height: 92vh;
+        padding-top: 86px;
+        padding-bottom: 280px;
+      }
+
+      .couple-layout-grid {
+        grid-template-columns: 1fr 1.05fr;
+        gap: 30px;
+        align-items: stretch;
+      }
+
+      .couple-art-frame {
+        border-radius: 28px;
+        border-bottom: 2px solid var(--color-gold-primary);
+      }
+
+      .couple-art-frame::after {
+        display: none;
+      }
+
+      .couple-art-frame img {
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      .couple-text-card {
+        border-radius: 28px;
+        border-top: 2px solid var(--color-gold-primary);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 36px 32px;
+      }
+
+      .details-split {
+        grid-template-columns: 1.05fr 1fr;
+        gap: 32px;
+      }
+    }
+  </style>
+</head>
+<body class="locked preloading">
+
+  <!-- ================= 0. شاشة التحميل بسبينر على شكل الختم الشمعي ================= -->
+  <div class="seal-preloader" id="sealPreloader" role="status" aria-live="polite" aria-label="جاري تحميل الدعوة">
+    <div class="seal-spinner-wrap">
+      <div class="seal-spinner-ring"></div>
+      <div class="seal-spinner-ring-inner"></div>
+      <div class="wax-seal-emblem" aria-hidden="true">
+        <svg class="wax-seal-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#a63253"/>
+              <stop offset="55%" stop-color="#751d37"/>
+              <stop offset="100%" stop-color="#4e1023"/>
+            </radialGradient>
+            <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3dca0"/>
+              <stop offset="50%" stop-color="#c59849"/>
+              <stop offset="100%" stop-color="#9e742d"/>
+            </linearGradient>
+          </defs>
+          <!-- حافة الختم الشمعي المموجة -->
+          <path d="M60 6 C68 6, 73 11, 80 12 C88 13, 95 16, 100 22 C105 28, 106 36, 110 43 C114 50, 115 58, 112 66 C109 74, 110 82, 105 89 C100 96, 93 101, 85 104 C77 107, 69 113, 60 113 C51 113, 44 108, 36 105 C28 102, 20 97, 15 90 C10 83, 10 74, 8 66 C6 58, 6 49, 10 42 C14 35, 16 26, 22 21 C28 16, 35 13, 42 11 C49 9, 53 6, 60 6 Z"
+                fill="url(#waxGrad)" stroke="url(#goldRim)" stroke-width="2.2"/>
+          <!-- الإطار الدائري الداخلي البارز -->
+          <circle cx="60" cy="60" r="39" fill="none" stroke="url(#goldRim)" stroke-width="2.2" opacity="0.9"/>
+          <circle cx="60" cy="60" r="34" fill="none" stroke="#f7e3b5" stroke-width="0.9" opacity="0.5"/>
+        </svg>
+        <span class="wax-seal-monogram" id="preloaderMonogram">A &amp; N</span>
+      </div>
+    </div>
+
+    <div class="preloader-text-group">
+      <p class="preloader-label" data-i18n="loadingText">جاري تجهيز الدعوة...</p>
+      <span class="preloader-percent" id="preloaderPercent">0%</span>
+    </div>
+  </div>
+
+  <!-- ================= الصفحة 1: شاشة فيديو فتح الظرف + النصوص فوق الفيديو ================= -->
+  <section class="video-intro-overlay" id="videoIntroOverlay" aria-label="اضغطوا على الختم لفتح الدعوة">
+    <div class="intro-top-text">
+      <p class="intro-poetic-line" data-i18n="introPoetic"></p>
+      <p class="intro-invite-line" data-i18n="introInvite"></p>
+     
+      <div class="tap-anywhere-hint" id="tapHint">اضغطوا على الختم لفتح الدعوة</div>
+    </div>
+
+    <video
+      id="introVideo"
+      class="intro-video"
+      muted
+      playsinline
+      webkit-playsinline
+      preload="auto"
+      disablePictureInPicture
+      controlsList="nodownload nofullscreen noremoteplayback"
+    ></video>
+
+    
+  </section>
+
+  <!-- ================= الشريط العلوي الثابت (التحكم بالصوت + عربي / EN) ================= -->
+  <header class="top-floating-bar">
+    <button class="music-pill" id="musicPill" type="button" aria-label="Play or Pause Audio">
+      <span class="music-pill-icon" id="musicIcon">❚❚</span>
+      <span>Our Love Song</span>
+    </button>
+
+    <div class="lang-switcher" role="group" aria-label="Language Switcher">
+      <button class="lang-btn active" id="btnLangAr" type="button">عربي</button>
+      <button class="lang-btn" id="btnLangEn" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="invitation-wrapper">
+
+    <!-- ================= الصفحة 2: الآية القرآنية واسم العائلتين ================= -->
+    <section class="hero-lake-section" id="secQuran">
+      <img class="hero-lake-bg" id="cfg-lake-img" src="" alt="بحيرة وردية وبجعتان" />
+
+      <div class="quran-arch-window reveal">
+       
+
+        <p class="bismillah-heading">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+
+        <p class="quran-verse">
+          ﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾
+        </p>
+        <span class="quran-ref" data-i18n="quranRef">(سورة الروم : 21)</span>
+
+        <div class="divider-heart">♡</div>
+
+        <div class="families-grid">
+          <div class="family-box" data-i18n="family1"></div>
+          <div class="family-box" data-i18n="family2"></div>
+        </div>
+        <p class="families-invite-line" data-i18n="familiesInvite"></p>
+      </div>
+
+      <div class="scroll-cue">
+        <span data-i18n="scrollDown">مرر للأسفل</span>
+        <span>⌄</span>
+      </div>
+    </section>
+
+    <!-- ================= الصفحة 3: صورة العروسين + «عمر واحد واخترته معك» + الأسماء + التاريخ + الجملة + العداد ================= -->
+    <section class="couple-showcase-section" id="secCouple">
+      <div class="couple-layout-grid reveal">
+
+        <div class="couple-art-frame">
+          <img id="cfg-couple-img" src="" alt="رسمة العروسين عبد الرحمن ونور الهدى" loading="lazy" />
+        </div>
+
+        <div class="couple-text-card">
+          <p class="lifetime-quote" data-i18n="lifetimeQuote"></p>
+
+          <h1 class="couple-names-big" id="coupleNamesDisplay"></h1>
+
+          <div class="date-pill">
+            <span>📅</span>
+            <span id="cfg-short-date">9 - 1 - 2027</span>
+          </div>
+
+          <p class="journey-line" data-i18n="journeyLine"></p>
+
+          <div class="countdown-grid">
+            <div class="time-box">
+              <span class="time-value" id="cd-days">00</span>
+              <span class="time-label" data-i18n="cdDays">يوم</span>
+            </div>
+            <div class="time-box">
+              <span class="time-value" id="cd-hours">00</span>
+              <span class="time-label" data-i18n="cdHours">ساعة</span>
+            </div>
+            <div class="time-box">
+              <span class="time-value" id="cd-minutes">00</span>
+              <span class="time-label" data-i18n="cdMinutes">دقيقة</span>
+            </div>
+            <div class="time-box">
+              <span class="time-value" id="cd-seconds">00</span>
+              <span class="time-label" data-i18n="cdSeconds">ثانية</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= الصفحة 4 (الأخيرة): تفاصيل الحفلة (الزمان والمكان والوقت) والخريطة ================= -->
+    <section class="details-section" id="secDetails">
+      <img class="details-bg-soft" id="cfg-details-lake-bg" src="" alt="" aria-hidden="true" />
+
+      <div class="details-glass-card reveal">
+        <h2 class="section-heading" data-i18n="detailsHeading"></h2>
+
+        <div class="details-split">
+          <div class="details-list">
+            <div class="detail-item">
+              <div class="detail-icon">📅</div>
+              <div>
+                <div class="detail-text-main" data-i18n="dateMain"></div>
+                <div class="detail-text-sub" data-i18n="dateSub"></div>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <div class="detail-icon">🕖</div>
+              <div>
+                <div class="detail-text-main" data-i18n="timeMain"></div>
+                <div class="detail-text-sub" data-i18n="timeSub"></div>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <div class="detail-icon">📍</div>
+              <div>
+                <div class="detail-text-main" data-i18n="venueMain"></div>
+                <div class="detail-text-sub" data-i18n="venueSub"></div>
+              </div>
+            </div>
+          </div>
+
+          <a id="cfg-map-link" href="#" target="_blank" rel="noopener noreferrer" class="map-card-link" aria-label="Open in Google Maps">
+            <img id="cfg-map-img" src="" alt="خريطة صالة دوينز بوليفارد" loading="lazy" />
+            <div class="map-card-overlay">
+              <span class="map-open-pill" data-i18n="openMaps">📍 فتح في خرائط جوجل</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="thankyou-footer">
+          <h3 class="thankyou-title" data-i18n="thankYouTitle"></h3>
+          <p class="thankyou-sub" data-i18n="thankYouSub"></p>
+          <p class="rsvp-note" data-i18n="rsvpNote"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- المقطع الصوتي: بدون خاصية loop ليعمل لمرة واحدة فقط عند النقر على الختم -->
+  <audio id="bgAudio" preload="auto"></audio>
+
+  <script>
+    /* ==========================================================================
+       لوحة التحكم المركزية بملفات الصور والفيديو والصوت والنصوص
+       ========================================================================== */
+    const DEFAULT_MAP_SVG =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+          <rect width="800" height="450" fill="#f3ece9"/>
+          <path d="M0 95 L800 145 M0 270 L800 225 M0 375 L800 350" stroke="#ffffff" stroke-width="14" fill="none"/>
+          <path d="M170 0 L135 450 M400 0 L425 450 M630 0 L605 450" stroke="#ffffff" stroke-width="12" fill="none"/>
+          <path d="M0 190 Q240 165 412 248 T800 185" stroke="#e4c686" stroke-width="10" fill="none"/>
+          <rect x="215" y="135" width="135" height="82" rx="10" fill="#d9e8d3"/>
+          <circle cx="412" cy="210" r="18" fill="#a8203c"/>
+          <circle cx="412" cy="210" r="6" fill="#ffffff"/>
+        </svg>
+      `);
+
+    const SITE_CONFIG = {
+      /* --- ملفات الوسائط بجانب index.html --- */
+      introVideoUrl: "envelope.mp4",
+      introVideoPoster: "",
+      sealAudioUrl: "sound.mp3",
+      lakeSwansImage: "lake-swans.webp",
+      coupleImage: "couple.webp",
+      venueMapImage: DEFAULT_MAP_SVG,
+
+      /* --- الإعدادات العامة --- */
+      monogram: "A & N",
+      shortDate: "9 - 1 - 2027",
+      eventStartISO: "2027-01-09T19:00:00",
+      venueMapUrl: "https://maps.app.goo.gl/nvBMSJ6iJKE5ZkLf7?g_st=iw",
+      defaultLang: "ar",
+
+      /* --- نصوص اللغتين --- */
+      i18n: {
+        ar: {
+          loadingText: "جاري تجهيز الدعوة...",
+          introPoetic: "بشهادة الله وأهل الوفا، صار النبيل نصيب ذات الحسن والصفا",
+          introInvite: "بكل حب ندعوكم لمشاركتنا فرحتنا",
+          tapHint: "اضغطوا على الختم لفتح الدعوة",
+          scrollDown: "مرر للأسفل",
+          quranRef: "(سورة الروم : 21)",
+          family1: "عَائِلَة السّيد<br>سَامِر قَطَّان",
+          family2: "عَائِلَة الْحَاجّ<br>مُنْذِر مُسْلِم",
+          familiesInvite: "يتشرفون بدعوتكم لحضور حفل خطوبة",
+          lifetimeQuote: "عمر واحد واخترته معك",
+          bride: "نور الهدى",
+          groom: "عبد الرحمن",
+          amp: "و",
+          journeyLine: "قلبان... ورحلة جميلة من الحب والسعادة",
+          cdDays: "يوم",
+          cdHours: "ساعة",
+          cdMinutes: "دقيقة",
+          cdSeconds: "ثانية",
+          detailsHeading: "تفاصيل الحفل",
+          dateMain: "يوم السبت 9 - 1 - 2027",
+          dateSub: "Saturday, January 9, 2027",
+          timeMain: "الساعة السابعة مساءً",
+          timeSub: "7:00 PM",
+          venueMain: "صالة دوينز بوليفارد – المزة",
+          venueSub: "Dowens Boulevard – Mezzeh",
+          openMaps: "📍 فتح في خرائط جوجل",
+          thankYouTitle: "شكراً لكم ♡",
+          thankYouSub: "لكونكم جزءاً من يومنا المميز",
+          rsvpNote: "الرجاء الاعتذار قبل 3 أيام"
+        },
+        en: {
+          loadingText: "Preparing the invitation...",
+          introPoetic: "Witnessed by God and loved ones, two noble souls unite in grace",
+          introInvite: "With all our love, we invite you to share our joy",
+          tapHint: "Tap the seal to open the invitation",
+          scrollDown: "Scroll Down",
+          quranRef: "(Ar-Rum : 21)",
+          family1: "Family of Mr.<br>Samer Qattan",
+          family2: "Family of Al-Hajj<br>Munther Musallam",
+          familiesInvite: "Cordially invite you to the Engagement & Katb Al-Kitab of",
+          lifetimeQuote: "One lifetime, and I chose it with you",
+          bride: "Nour Al-Huda",
+          groom: "Abdul Rahman",
+          amp: "&",
+          journeyLine: "Two hearts... One beautiful journey of love and happiness",
+          cdDays: "Days",
+          cdHours: "Hours",
+          cdMinutes: "Minutes",
+          cdSeconds: "Seconds",
+          detailsHeading: "Event Details",
+          dateMain: "Saturday, January 9, 2027",
+          dateSub: "يوم السبت 9 - 1 - 2027",
+          timeMain: "7:00 PM",
+          timeSub: "الساعة السابعة مساءً",
+          venueMain: "Dowens Boulevard – Mezzeh",
+          venueSub: "صالة دوينز بوليفارد – المزة",
+          openMaps: "📍 Open in Google Maps",
+          thankYouTitle: "Thank You ♡",
+          thankYouSub: "for being part of our special day",
+          rsvpNote: "Please RSVP by 3 days before the event"
+        }
+      }
+    };
+
+    /* ==========================================================================
+       1. ربط الصور والروابط من لوحة التحكم
+       ========================================================================== */
+   
+    document.getElementById("preloaderMonogram").textContent = SITE_CONFIG.monogram;
+    document.getElementById("cfg-short-date").textContent = SITE_CONFIG.shortDate;
+    document.getElementById("cfg-lake-img").src = SITE_CONFIG.lakeSwansImage;
+    document.getElementById("cfg-details-lake-bg").src = SITE_CONFIG.lakeSwansImage;
+    document.getElementById("cfg-couple-img").src = SITE_CONFIG.coupleImage;
+    document.getElementById("cfg-map-link").href = SITE_CONFIG.venueMapUrl;
+    document.getElementById("cfg-map-img").src = SITE_CONFIG.venueMapImage;
+
+    /* ==========================================================================
+       2. نظام التبديل الفوري بين العربية والإنكليزية
+       ========================================================================== */
+    const btnLangAr = document.getElementById("btnLangAr");
+    const btnLangEn = document.getElementById("btnLangEn");
+    const coupleNamesDisplay = document.getElementById("coupleNamesDisplay");
+    const tapHintEl = document.getElementById("tapHint");
+
+    function setLanguage(lang) {
+      const t = SITE_CONFIG.i18n[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+      btnLangAr.classList.toggle("active", lang === "ar");
+      btnLangEn.classList.toggle("active", lang === "en");
+
+      tapHintEl.textContent = t.tapHint;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key] !== undefined) el.innerHTML = t[key];
+      });
+
+      coupleNamesDisplay.style.fontSize = "36px"; // أو استخدم قيمة ثابتة مثل "24px"
+coupleNamesDisplay.innerHTML = `${t.groom} <span class="amp">${t.amp}</span> ${t.bride}`;
+    }
+
+    btnLangAr.addEventListener("click", () => setLanguage("ar"));
+    btnLangEn.addEventListener("click", () => setLanguage("en"));
+    setLanguage(SITE_CONFIG.defaultLang);
+
+    /* ==========================================================================
+       3. تحميل كامل الفيديو 100% أولاً ثم إظهار الدعوة بدون أي تقطيع
+       ========================================================================== */
+    const sealPreloader = document.getElementById("sealPreloader");
+    const preloaderPercent = document.getElementById("preloaderPercent");
+    const videoOverlay = document.getElementById("videoIntroOverlay");
+    const introVideo = document.getElementById("introVideo");
+    const bgAudio = document.getElementById("bgAudio");
+    const musicPill = document.getElementById("musicPill");
+    const musicIcon = document.getElementById("musicIcon");
+
+    let videoReady = false;
+    let videoStarted = false;
+    let enteredInvitation = false;
+    let activeBlobUrl = null;
+
+    if (SITE_CONFIG.sealAudioUrl) {
+      bgAudio.src = SITE_CONFIG.sealAudioUrl;
+      bgAudio.loop = false;
+    }
+
+    if (SITE_CONFIG.introVideoPoster) {
+      introVideo.poster = SITE_CONFIG.introVideoPoster;
+    }
+
+    function revealAfterFullLoad() {
+      if (videoReady) return;
+      videoReady = true;
+      preloaderPercent.textContent = "100%";
+      document.documentElement.style.backgroundColor = "var(--color-page-outer)";
+
+      // إظهار شاشة الفيديو وإخفاء سبينر الختم بسلاسة
+      document.body.classList.remove("preloading");
+      videoOverlay.classList.add("ready");
+      sealPreloader.classList.add("done");
+
+      setTimeout(() => {
+        sealPreloader.remove();
+      }, 700);
+    }
+
+    function waitForFirstFrameAndReveal() {
+      let settled = false;
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        try {
+          if (introVideo.currentTime === 0) introVideo.currentTime = 0.001;
+        } catch (_) {}
+        revealAfterFullLoad();
+      };
+
+      if (introVideo.readyState >= 2) {
+        done();
+        return;
+      }
+
+      introVideo.addEventListener("loadeddata", done, { once: true });
+      introVideo.addEventListener("canplaythrough", done, { once: true });
+      introVideo.addEventListener("error", done, { once: true });
+      setTimeout(done, 4000);
+    }
+
+    async function preloadFullVideo() {
+      try {
+        const response = await fetch(SITE_CONFIG.introVideoUrl, { cache: "force-cache" });
+        if (!response.ok) throw new Error("Video fetch failed");
+
+        const contentLength = Number(response.headers.get("content-length")) || 0;
+        const mimeType = response.headers.get("content-type") || "video/mp4";
+
+        let blob;
+        if (response.body && response.body.getReader) {
+          const reader = response.body.getReader();
+          const chunks = [];
+          let received = 0;
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            chunks.push(value);
+            received += value.length;
+
+            if (contentLength > 0) {
+              const pct = Math.min(99, Math.round((received / contentLength) * 100));
+              preloaderPercent.textContent = `${pct}%`;
+            } else {
+              preloaderPercent.textContent = "...";
+            }
+          }
+          blob = new Blob(chunks, { type: mimeType });
+        } else {
+          blob = await response.blob();
+        }
+
+        preloaderPercent.textContent = "100%";
+        activeBlobUrl = URL.createObjectURL(blob);
+        introVideo.src = activeBlobUrl;
+        introVideo.load();
+        waitForFirstFrameAndReveal();
+      } catch (_) {
+        // مسار احتياطي في حال التشغيل المباشر عبر file://
+        preloaderPercent.textContent = "...";
+        introVideo.src = `${SITE_CONFIG.introVideoUrl}#t=0.001`;
+        introVideo.load();
+
+        let fallbackDone = false;
+        const finishFallback = () => {
+          if (fallbackDone) return;
+          fallbackDone = true;
+          revealAfterFullLoad();
+        };
+
+        introVideo.addEventListener("canplaythrough", finishFallback, { once: true });
+        introVideo.addEventListener("loadeddata", () => setTimeout(finishFallback, 500), { once: true });
+        introVideo.addEventListener("error", finishFallback, { once: true });
+      }
+    }
+
+    preloadFullVideo();
+
+    function enterInvitationPage() {
+      if (enteredInvitation) return;
+      enteredInvitation = true;
+      videoOverlay.classList.add("fading-to-white");
+
+      requestAnimationFrame(() => {
+        videoOverlay.classList.add("hidden");
+        document.body.classList.remove("locked");
+        triggerInitialReveals();
+      });
+
+      setTimeout(() => {
+        introVideo.pause();
+        if (activeBlobUrl) {
+          URL.revokeObjectURL(activeBlobUrl);
+          activeBlobUrl = null;
+        }
+        videoOverlay.remove();
+      }, 950);
+    }
+
+    videoOverlay.addEventListener("click", () => {
+      if (!videoReady || videoStarted) return;
+      videoStarted = true;
+      videoOverlay.classList.add("playing");
+
+      if (SITE_CONFIG.sealAudioUrl) {
+        bgAudio.currentTime = 0;
+        bgAudio.play().then(() => {
+          musicPill.style.display = "inline-flex";
+          musicIcon.textContent = "❚❚";
+        }).catch(() => {});
+      }
+
+      const playPromise = introVideo.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => enterInvitationPage());
+      }
+    });
+
+    bgAudio.addEventListener("ended", () => {
+      musicIcon.textContent = "▶";
+    });
+
+    introVideo.addEventListener("ended", enterInvitationPage);
+
+    musicPill.addEventListener("click", () => {
+      if (bgAudio.paused) {
+        bgAudio.play();
+        musicIcon.textContent = "❚❚";
+      } else {
+        bgAudio.pause();
+        musicIcon.textContent = "▶";
+      }
+    });
+
+    /* ==========================================================================
+       4. العداد التنازلي المباشر
+       ========================================================================== */
+    const targetTime = new Date(SITE_CONFIG.eventStartISO).getTime();
+
+    function updateCountdown() {
+      const diff = Math.max(0, targetTime - Date.now());
+      document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("cd-minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("cd-seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ==========================================================================
+       5. أنيميشن الظهور عند التمرير
+       ========================================================================== */
+    const revealEls = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    function triggerInitialReveals() {
+      revealEls.forEach((el) => observer.observe(el));
+    }
+  </script>
+</body>
+</html>
