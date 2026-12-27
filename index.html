@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#f9dfe4" />
-  <title>Abdul Rahman &amp; Nour Al-Huda — دعوة خطوبة و</title>
+  <title>Abdul Rahman &amp; Nour Al-Huda — دعوة خطوبة</title>
 
   <!-- خطوط عربية وإنكليزية متناسقة -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,8 +24,13 @@
       --color-blush-light: #fdf3f5;            /* وردي كريمي فاتح جداً */
       --color-blush-mid: #f8dfe6;              /* وردي ناعم للأقسام */
       --color-glass-card: rgba(255, 248, 250, 0.84);
-      --color-berry-dark: #6b1d34;             /* العنابي الملكي للعناوين والأزرار */
-      --color-berry-mid: #9e3554;              /* الوردي العنابي للأيقونات */
+      --color-berry-dark: #6b1d34;
+      --color-pink: #880037;
+      --color-pink-light: #ff237b;
+      /* العنابي الملكي للعناوين والأزرار */
+      --color-berry-mid: #9e3554;   
+      --color-pink-mid: #ff739d;   
+                 /* الوردي العنابي للأيقونات */
       --color-gold-primary: #c59849;           /* الذهبي الأساسي للإطارات والأحرف */
       --color-gold-light: #e8cf97;             /* الذهبي الفاتح للحدود */
       --color-text-dark: #4a2330;              /* لون النص الأساسي */
@@ -82,7 +87,7 @@
       touch-action: none;
     }
 
-    /* إخفاء كامل محتوى الموقع حتى يكتمل تحميل الفيديو 100% */
+    /* إخفاء كامل محتوى الموقع حتى يكتمل تحميل الفيديو والصوت 100% */
     body.preloading .video-intro-overlay,
     body.preloading .top-floating-bar,
     body.preloading .invitation-wrapper {
@@ -223,7 +228,6 @@
        ========================================================================== */
     .video-intro-overlay {
       position: fixed;
-      
       inset: 0;
       width: 100%;
       height: 100vh;
@@ -275,35 +279,23 @@
       }
     }
 
-    /* النصوص المكتوبة فوق الفيديو في الجزء العلوي (تترك الختم في المنتصف ظاهراً بالكامل) */
     .intro-top-text {
       position: absolute;
-      
-      /* left: 50%; */
-      /* transform: translateX(-50%); */
-      width: min(83%, 480px);
+      width: min(95%, 600px);
       padding: 18px 24px;
-      margin-bottom: 20px;
-
+      margin-bottom: 50px;
       border-radius: 22px;
-      /* background: rgba(255, 248, 250, 0.84); */
-      /* border: 1px solid rgba(197, 152, 73, 0.65); */
-      /* box-shadow: 0 10px 28px rgba(107, 29, 52, 0.14); */
-      /* -webkit-backdrop-filter: blur(6px); */
-      /* backdrop-filter: blur(6px); */
       text-align: center;
       pointer-events: none;
       z-index: 10;
-      /* opacity: 0; */
-      /* transition: opacity 0.5s ease, transform 0.5s ease; */
     }
 
     .intro-poetic-line {
       font-family: var(--font-ar-quran);
-      font-size: clamp(1.22rem, 4vw, 1.62rem);
-      font-weight: 700;
-      line-height: 1.75;
-      color: var(--color-berry-dark);
+      font-size: clamp(1.60rem, 6vw, 2rem);
+      font-weight: 1200;
+      line-height: 1.95;
+      color: var(--color-pink);
       margin-bottom: 6px;
     }
 
@@ -319,37 +311,22 @@
       font-family: var(--font-en-serif);
     }
 
-    /* .video-intro-overlay.ready .intro-top-text {
-      opacity: 1;
-    } */
-
-    /* .video-intro-overlay.playing .intro-top-text {
-      opacity: 0 !important;
-      transform: translate(-50%, -14px);
-    } */
-
     .tap-anywhere-hint {
-      
-  
-   
-     
       padding: 11px 28px;
       margin-top: 10px;
       border-radius: 50px;
-      background: rgba(255, 248, 250, 0.92);
-      border: 1px solid var(--color-gold-primary);
-      color: var(--color-berry-dark);
+      background: rgba(255, 248, 250, 0.0);
+      border: 1px solid var(--color-pink-light);
+      color: var(--color-pink);
       font-family: var(--font-ar-ui);
       font-size: clamp(1rem, 2.9vw, 1.12rem);
       font-weight: 700;
-
       z-index: 10;
       -webkit-backdrop-filter: blur(5px);
       backdrop-filter: blur(5px);
       box-shadow: 0 6px 20px rgba(107, 29, 52, 0.14);
       opacity: 0;
       transition: opacity 0.4s ease;
-     
     }
 
     .video-intro-overlay.ready .tap-anywhere-hint { opacity: 1; }
@@ -516,8 +493,6 @@
       -webkit-backdrop-filter: blur(6px);
       backdrop-filter: blur(6px);
     }
-
-    
 
     .bismillah-heading {
       font-family: var(--font-ar-quran);
@@ -697,17 +672,34 @@
       margin-bottom: 18px;
     }
 
-    html[lang="en"] .couple-names-big {
-      font-family: var(--font-en-script);
-      font-size: clamp(3.25rem, 9.8vw, 4.8rem);
-      line-height: 1.2;
-    }
-
     .couple-names-big .amp {
       display: inline-block;
       margin: 0 8px;
       color: var(--color-gold-primary);
       font-size: 0.72em;
+    }
+
+    /* عند اللغة الإنكليزية: 3 أسطر وبحجم أكبر قليلاً */
+    html[lang="en"] .couple-names-big {
+      font-family: var(--font-en-script);
+      font-size: clamp(2.9rem, 10.5vw, 4rem);
+      line-height: 1.15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    html[lang="en"] .couple-names-big .name-line {
+      display: block;
+    }
+
+    html[lang="en"] .couple-names-big .amp {
+      display: block;
+      margin: 2px 0;
+      font-size: 0.75em;
+      line-height: 1;
     }
 
     .date-pill {
@@ -1020,9 +1012,9 @@
         <svg class="wax-seal-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#a63253"/>
-              <stop offset="55%" stop-color="#751d37"/>
-              <stop offset="100%" stop-color="#4e1023"/>
+              <stop offset="0%" stop-color="#ff91b2"/>
+              <stop offset="55%" stop-color="#fe81a7"/>
+              <stop offset="100%" stop-color="#ff739d"/>
             </radialGradient>
             <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#f3dca0"/>
@@ -1050,9 +1042,6 @@
   <!-- ================= الصفحة 1: شاشة فيديو فتح الظرف + النصوص فوق الفيديو ================= -->
   <section class="video-intro-overlay" id="videoIntroOverlay" aria-label="اضغطوا على الختم لفتح الدعوة">
     <div class="intro-top-text">
-      <p class="intro-poetic-line" data-i18n="introPoetic"></p>
-      <p class="intro-invite-line" data-i18n="introInvite"></p>
-     
       <div class="tap-anywhere-hint" id="tapHint">اضغطوا على الختم لفتح الدعوة</div>
     </div>
 
@@ -1066,8 +1055,6 @@
       disablePictureInPicture
       controlsList="nodownload nofullscreen noremoteplayback"
     ></video>
-
-    
   </section>
 
   <!-- ================= الشريط العلوي الثابت (التحكم بالصوت + عربي / EN) ================= -->
@@ -1090,8 +1077,6 @@
       <img class="hero-lake-bg" id="cfg-lake-img" src="" alt="بحيرة وردية وبجعتان" />
 
       <div class="quran-arch-window reveal">
-       
-
         <p class="bismillah-heading">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
 
         <p class="quran-verse">
@@ -1272,8 +1257,8 @@
           dateSub: "Saturday, January 9, 2027",
           timeMain: "الساعة السابعة مساءً",
           timeSub: "7:00 PM",
-          venueMain: "صالة دوينز بوليفارد – المزة",
-          venueSub: "Dowens Boulevard – Mezzeh",
+          venueMain: "صالة ديونز بوليفارد – المزة",
+          venueSub: "Dunes Boulevard – Mezzeh",
           openMaps: "📍 فتح في خرائط جوجل",
           thankYouTitle: "شكراً لكم ♡",
           thankYouSub: "لكونكم جزءاً من يومنا المميز",
@@ -1303,8 +1288,8 @@
           dateSub: "يوم السبت 9 - 1 - 2027",
           timeMain: "7:00 PM",
           timeSub: "الساعة السابعة مساءً",
-          venueMain: "Dowens Boulevard – Mezzeh",
-          venueSub: "صالة دوينز بوليفارد – المزة",
+          venueMain: "Dunes Boulevard – Mezzeh",
+          venueSub: "صالة ديونز بوليفارد – المزة",
           openMaps: "📍 Open in Google Maps",
           thankYouTitle: "Thank You ♡",
           thankYouSub: "for being part of our special day",
@@ -1316,7 +1301,6 @@
     /* ==========================================================================
        1. ربط الصور والروابط من لوحة التحكم
        ========================================================================== */
-   
     document.getElementById("preloaderMonogram").textContent = SITE_CONFIG.monogram;
     document.getElementById("cfg-short-date").textContent = SITE_CONFIG.shortDate;
     document.getElementById("cfg-lake-img").src = SITE_CONFIG.lakeSwansImage;
@@ -1348,8 +1332,17 @@
         if (t[key] !== undefined) el.innerHTML = t[key];
       });
 
-      coupleNamesDisplay.style.fontSize = "36px"; // أو استخدم قيمة ثابتة مثل "24px"
-coupleNamesDisplay.innerHTML = `${t.groom} <span class="amp">${t.amp}</span> ${t.bride}`;
+      if (lang === "en") {
+        coupleNamesDisplay.style.fontSize = "";
+        coupleNamesDisplay.innerHTML = `
+          <span class="name-line">${t.groom}</span>
+          <span class="amp">${t.amp}</span>
+          <span class="name-line">${t.bride}</span>
+        `;
+      } else {
+        coupleNamesDisplay.style.fontSize = "36px";
+        coupleNamesDisplay.innerHTML = `${t.groom} <span class="amp">${t.amp}</span> ${t.bride}`;
+      }
     }
 
     btnLangAr.addEventListener("click", () => setLanguage("ar"));
@@ -1357,7 +1350,7 @@ coupleNamesDisplay.innerHTML = `${t.groom} <span class="amp">${t.amp}</span> ${t
     setLanguage(SITE_CONFIG.defaultLang);
 
     /* ==========================================================================
-       3. تحميل كامل الفيديو 100% أولاً ثم إظهار الدعوة بدون أي تقطيع
+       3. تحميل كامل الفيديو والمقطع الصوتي 100% أولاً أثناء السبينر والإحصاء
        ========================================================================== */
     const sealPreloader = document.getElementById("sealPreloader");
     const preloaderPercent = document.getElementById("preloaderPercent");
@@ -1367,23 +1360,21 @@ coupleNamesDisplay.innerHTML = `${t.groom} <span class="amp">${t.amp}</span> ${t
     const musicPill = document.getElementById("musicPill");
     const musicIcon = document.getElementById("musicIcon");
 
-    let videoReady = false;
+    let mediaReady = false;
     let videoStarted = false;
     let enteredInvitation = false;
-    let activeBlobUrl = null;
+    let activeVideoBlobUrl = null;
+    let activeAudioBlobUrl = null;
 
-    if (SITE_CONFIG.sealAudioUrl) {
-      bgAudio.src = SITE_CONFIG.sealAudioUrl;
-      bgAudio.loop = false;
-    }
+    bgAudio.loop = false;
 
     if (SITE_CONFIG.introVideoPoster) {
       introVideo.poster = SITE_CONFIG.introVideoPoster;
     }
 
     function revealAfterFullLoad() {
-      if (videoReady) return;
-      videoReady = true;
+      if (mediaReady) return;
+      mediaReady = true;
       preloaderPercent.textContent = "100%";
       document.documentElement.style.backgroundColor = "var(--color-page-outer)";
 
@@ -1397,85 +1388,156 @@ coupleNamesDisplay.innerHTML = `${t.groom} <span class="amp">${t.amp}</span> ${t
       }, 700);
     }
 
-    function waitForFirstFrameAndReveal() {
-      let settled = false;
-      const done = () => {
-        if (settled) return;
-        settled = true;
-        try {
-          if (introVideo.currentTime === 0) introVideo.currentTime = 0.001;
-        } catch (_) {}
-        revealAfterFullLoad();
-      };
-
-      if (introVideo.readyState >= 2) {
-        done();
-        return;
-      }
-
-      introVideo.addEventListener("loadeddata", done, { once: true });
-      introVideo.addEventListener("canplaythrough", done, { once: true });
-      introVideo.addEventListener("error", done, { once: true });
-      setTimeout(done, 4000);
-    }
-
-    async function preloadFullVideo() {
-      try {
-        const response = await fetch(SITE_CONFIG.introVideoUrl, { cache: "force-cache" });
-        if (!response.ok) throw new Error("Video fetch failed");
-
-        const contentLength = Number(response.headers.get("content-length")) || 0;
-        const mimeType = response.headers.get("content-type") || "video/mp4";
-
-        let blob;
-        if (response.body && response.body.getReader) {
-          const reader = response.body.getReader();
-          const chunks = [];
-          let received = 0;
-
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            chunks.push(value);
-            received += value.length;
-
-            if (contentLength > 0) {
-              const pct = Math.min(99, Math.round((received / contentLength) * 100));
-              preloaderPercent.textContent = `${pct}%`;
-            } else {
-              preloaderPercent.textContent = "...";
-            }
+    function waitForMediaElementReady(el, { isVideo = false, timeoutMs = 4500 } = {}) {
+      return new Promise((resolve) => {
+        let settled = false;
+        const done = () => {
+          if (settled) return;
+          settled = true;
+          if (isVideo) {
+            try {
+              if (el.currentTime === 0) el.currentTime = 0.001;
+            } catch (_) {}
           }
-          blob = new Blob(chunks, { type: mimeType });
-        } else {
-          blob = await response.blob();
-        }
-
-        preloaderPercent.textContent = "100%";
-        activeBlobUrl = URL.createObjectURL(blob);
-        introVideo.src = activeBlobUrl;
-        introVideo.load();
-        waitForFirstFrameAndReveal();
-      } catch (_) {
-        // مسار احتياطي في حال التشغيل المباشر عبر file://
-        preloaderPercent.textContent = "...";
-        introVideo.src = `${SITE_CONFIG.introVideoUrl}#t=0.001`;
-        introVideo.load();
-
-        let fallbackDone = false;
-        const finishFallback = () => {
-          if (fallbackDone) return;
-          fallbackDone = true;
-          revealAfterFullLoad();
+          resolve();
         };
 
-        introVideo.addEventListener("canplaythrough", finishFallback, { once: true });
-        introVideo.addEventListener("loadeddata", () => setTimeout(finishFallback, 500), { once: true });
-        introVideo.addEventListener("error", finishFallback, { once: true });
-      }
+        if (el.readyState >= (isVideo ? 2 : 3)) {
+          done();
+          return;
+        }
+
+        el.addEventListener("canplaythrough", done, { once: true });
+        el.addEventListener("loadeddata", done, { once: true });
+        el.addEventListener("error", done, { once: true });
+        setTimeout(done, timeoutMs);
+      });
     }
 
-    preloadFullVideo();
+    async function fetchMediaAsBlob(url, fallbackMime, onProgress) {
+      const response = await fetch(url, { cache: "force-cache" });
+      if (!response.ok) throw new Error(`Media fetch failed: ${url}`);
+
+      const total = Number(response.headers.get("content-length")) || 0;
+      const mimeType = response.headers.get("content-type") || fallbackMime;
+
+      if (response.body && response.body.getReader) {
+        const reader = response.body.getReader();
+        const chunks = [];
+        let received = 0;
+
+        onProgress(0, total, false);
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          received += value.length;
+          onProgress(received, total, false);
+        }
+
+        const blob = new Blob(chunks, { type: mimeType });
+        onProgress(blob.size, blob.size, true);
+        return blob;
+      }
+
+      const blob = await response.blob();
+      onProgress(blob.size, blob.size, true);
+      return blob;
+    }
+
+    async function preloadAllMedia() {
+      const hasAudio = Boolean(SITE_CONFIG.sealAudioUrl);
+      const tracker = {
+        video: { received: 0, total: 0, done: false },
+        audio: { received: 0, total: 0, done: !hasAudio }
+      };
+      let highestPct = 0;
+
+      function updateCombinedPercent() {
+        const items = hasAudio ? [tracker.video, tracker.audio] : [tracker.video];
+        const allHaveTotal = items.every((item) => item.total > 0);
+        let pct = 0;
+
+        if (allHaveTotal) {
+          const totalBytes = items.reduce((sum, item) => sum + item.total, 0);
+          const receivedBytes = items.reduce((sum, item) => sum + item.received, 0);
+          pct = Math.round((receivedBytes / totalBytes) * 100);
+        } else {
+          // في حال لم يرسل الخادم حجم أحد الملفات، نحسب متوسط التقدم المتاح
+          const ratios = items.map((item) => {
+            if (item.done) return 1;
+            if (item.total > 0) return Math.min(0.99, item.received / item.total);
+            return item.received > 0 ? 0.5 : 0;
+          });
+          pct = Math.round((ratios.reduce((a, b) => a + b, 0) / ratios.length) * 100);
+        }
+
+        const clamped = Math.min(99, Math.max(highestPct, pct));
+        highestPct = clamped;
+        preloaderPercent.textContent = `${clamped}%`;
+      }
+
+      const loadVideoTask = async () => {
+        try {
+          const videoBlob = await fetchMediaAsBlob(
+            SITE_CONFIG.introVideoUrl,
+            "video/mp4",
+            (received, total, done) => {
+              tracker.video.received = received;
+              tracker.video.total = total;
+              tracker.video.done = done;
+              updateCombinedPercent();
+            }
+          );
+          activeVideoBlobUrl = URL.createObjectURL(videoBlob);
+          introVideo.src = activeVideoBlobUrl;
+          introVideo.load();
+          await waitForMediaElementReady(introVideo, { isVideo: true });
+        } catch (_) {
+          // مسار احتياطي في حال التشغيل المباشر عبر file://
+          introVideo.src = `${SITE_CONFIG.introVideoUrl}#t=0.001`;
+          introVideo.load();
+          await waitForMediaElementReady(introVideo, { isVideo: true, timeoutMs: 6000 });
+          tracker.video.done = true;
+          updateCombinedPercent();
+        }
+      };
+
+      const loadAudioTask = async () => {
+        if (!hasAudio) return;
+        try {
+          const audioBlob = await fetchMediaAsBlob(
+            SITE_CONFIG.sealAudioUrl,
+            "audio/mpeg",
+            (received, total, done) => {
+              tracker.audio.received = received;
+              tracker.audio.total = total;
+              tracker.audio.done = done;
+              updateCombinedPercent();
+            }
+          );
+          activeAudioBlobUrl = URL.createObjectURL(audioBlob);
+          bgAudio.src = activeAudioBlobUrl;
+          bgAudio.loop = false;
+          bgAudio.load();
+          await waitForMediaElementReady(bgAudio, { isVideo: false });
+        } catch (_) {
+          // مسار احتياطي في حال التشغيل المباشر عبر file://
+          bgAudio.src = SITE_CONFIG.sealAudioUrl;
+          bgAudio.loop = false;
+          bgAudio.load();
+          await waitForMediaElementReady(bgAudio, { isVideo: false, timeoutMs: 6000 });
+          tracker.audio.done = true;
+          updateCombinedPercent();
+        }
+      };
+
+      await Promise.all([loadVideoTask(), loadAudioTask()]);
+      revealAfterFullLoad();
+    }
+
+    preloadAllMedia();
 
     function enterInvitationPage() {
       if (enteredInvitation) return;
@@ -1490,16 +1552,16 @@ coupleNamesDisplay.innerHTML = `${t.groom} <span class="amp">${t.amp}</span> ${t
 
       setTimeout(() => {
         introVideo.pause();
-        if (activeBlobUrl) {
-          URL.revokeObjectURL(activeBlobUrl);
-          activeBlobUrl = null;
+        if (activeVideoBlobUrl) {
+          URL.revokeObjectURL(activeVideoBlobUrl);
+          activeVideoBlobUrl = null;
         }
         videoOverlay.remove();
       }, 950);
     }
 
     videoOverlay.addEventListener("click", () => {
-      if (!videoReady || videoStarted) return;
+      if (!mediaReady || videoStarted) return;
       videoStarted = true;
       videoOverlay.classList.add("playing");
 
