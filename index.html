@@ -231,7 +231,7 @@
       z-index: 2000;
       background-color: var(--color-intro-bg);
       display: flex;
-      align-items: center;
+      align-items: end;
       justify-content: center;
       overflow: hidden;
       cursor: pointer;
@@ -278,23 +278,24 @@
     /* النصوص المكتوبة فوق الفيديو في الجزء العلوي (تترك الختم في المنتصف ظاهراً بالكامل) */
     .intro-top-text {
       position: absolute;
-      top: calc(22px + env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(92%, 600px);
+      
+      /* left: 50%; */
+      /* transform: translateX(-50%); */
+      width: min(83%, 480px);
       padding: 18px 24px;
-      margin-top: 20px;
+      margin-bottom: 20px;
+
       border-radius: 22px;
-      background: rgba(255, 248, 250, 0.84);
-      border: 1px solid rgba(197, 152, 73, 0.65);
-      box-shadow: 0 10px 28px rgba(107, 29, 52, 0.14);
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
+      /* background: rgba(255, 248, 250, 0.84); */
+      /* border: 1px solid rgba(197, 152, 73, 0.65); */
+      /* box-shadow: 0 10px 28px rgba(107, 29, 52, 0.14); */
+      /* -webkit-backdrop-filter: blur(6px); */
+      /* backdrop-filter: blur(6px); */
       text-align: center;
       pointer-events: none;
       z-index: 10;
-      opacity: 0;
-      transition: opacity 0.5s ease, transform 0.5s ease;
+      /* opacity: 0; */
+      /* transition: opacity 0.5s ease, transform 0.5s ease; */
     }
 
     .intro-poetic-line {
@@ -318,14 +319,14 @@
       font-family: var(--font-en-serif);
     }
 
-    .video-intro-overlay.ready .intro-top-text {
+    /* .video-intro-overlay.ready .intro-top-text {
       opacity: 1;
-    }
+    } */
 
-    .video-intro-overlay.playing .intro-top-text {
+    /* .video-intro-overlay.playing .intro-top-text {
       opacity: 0 !important;
       transform: translate(-50%, -14px);
-    }
+    } */
 
     .tap-anywhere-hint {
       
