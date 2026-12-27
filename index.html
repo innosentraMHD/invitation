@@ -1194,8 +1194,8 @@
 
   </main>
 
-  <!-- المقطع الصوتي: بدون خاصية loop ليعمل لمرة واحدة فقط عند النقر على الختم -->
-  <audio id="bgAudio" preload="auto"></audio>
+  <!-- المقطع الصوتي: مع خاصية loop ليتكرر دائماً -->
+  <audio id="bgAudio" preload="auto" loop></audio>
 
   <script>
     /* ==========================================================================
@@ -1273,7 +1273,7 @@
           quranRef: "(Ar-Rum : 21)",
           family1: "Family of Mr.<br>Samer Qattan",
           family2: "Family of Al-Hajj<br>Munther Musallam",
-          familiesInvite: "Cordially invite you to the Engagement & Katb Al-Kitab of",
+          familiesInvite: "Cordially invite you to the Engagement of",
           lifetimeQuote: "One lifetime, and I chose it with you",
           bride: "Nour Al-Huda",
           groom: "Abdul Rahman",
@@ -1366,7 +1366,7 @@
     let activeVideoBlobUrl = null;
     let activeAudioBlobUrl = null;
 
-    bgAudio.loop = false;
+    bgAudio.loop = true;
 
     if (SITE_CONFIG.introVideoPoster) {
       introVideo.poster = SITE_CONFIG.introVideoPoster;
@@ -1519,13 +1519,13 @@
           );
           activeAudioBlobUrl = URL.createObjectURL(audioBlob);
           bgAudio.src = activeAudioBlobUrl;
-          bgAudio.loop = false;
+          bgAudio.loop = true;
           bgAudio.load();
           await waitForMediaElementReady(bgAudio, { isVideo: false });
         } catch (_) {
           // مسار احتياطي في حال التشغيل المباشر عبر file://
           bgAudio.src = SITE_CONFIG.sealAudioUrl;
-          bgAudio.loop = false;
+          bgAudio.loop = true;
           bgAudio.load();
           await waitForMediaElementReady(bgAudio, { isVideo: false, timeoutMs: 6000 });
           tracker.audio.done = true;
@@ -1577,10 +1577,6 @@
       if (playPromise !== undefined) {
         playPromise.catch(() => enterInvitationPage());
       }
-    });
-
-    bgAudio.addEventListener("ended", () => {
-      musicIcon.textContent = "▶";
     });
 
     introVideo.addEventListener("ended", enterInvitationPage);
